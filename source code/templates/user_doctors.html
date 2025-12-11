@@ -1,0 +1,107 @@
+{% include 'user_head.html' %}
+
+<div class="container mt-5">
+  <h3 class="text-center text-teal mb-4">Our Doctors</h3>
+  <div class="d-flex flex-column align-items-center">
+    {% for d in doctors %}
+      {% set avgRating = get_avg_rating(d[0]) %}
+      {% if avgRating is none or avgRating == 0 %}
+        {% set rating_display = "No ratings yet" %}
+      {% else %}
+        {% set rating_display = avgRating %}
+      {% endif %}
+
+      <div class="card-doctor-horizontal position-relative">
+        <!-- Rating Badge Top Right -->
+        <div class="rating-badge">{{ rating_display }}</div>
+
+        <img src="/static/DoctorPictures/{{ d[5] }}" alt="{{ d[1] }} Picture">
+        <div class="card-body">
+          <h5>{{ d[1] }}</h5>
+          <p>{{ d[3] }} experience</p>
+          <p>Specialization: {{ d[4] }}</p>
+          <a href="/doctor/{{ d[0] }}/timings" class="btn btn-teal w-100">View Timings</a>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+
+<style>
+.card-doctor-horizontal {
+    display: flex;
+    background: #fff;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    width: 100%;
+    max-width: 600px;
+    margin-bottom: 1.5rem;
+    transition: transform 0.3s, box-shadow 0.3s;
+    position: relative; /* Needed for absolute rating */
+}
+
+.card-doctor-horizontal:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 24px rgba(0,0,0,0.2);
+}
+
+.card-doctor-horizontal img {
+    width: 180px;
+    object-fit: cover;
+}
+
+.card-doctor-horizontal .card-body {
+    padding: 15px 20px;
+    flex: 1;
+}
+
+.card-doctor-horizontal h5 {
+    font-weight: 600;
+    margin-bottom: 5px;
+    font-size: 18px;
+}
+
+.card-doctor-horizontal p {
+    font-size: 14px;
+    color: #555;
+    margin-bottom: 8px;
+}
+
+.card-doctor-horizontal .btn-teal {
+    background-color: #14b8a6;
+    color: #fff;
+    font-weight: 600;
+    border-radius: 8px;
+    transition: background 0.3s;
+}
+
+.card-doctor-horizontal .btn-teal:hover {
+    background-color: #0f766e;
+}
+
+/* Rating Badge */
+.rating-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: #ffc107; /* gold */
+    color: #111;
+    font-weight: bold;
+    padding: 5px 10px;
+    border-radius: 12px;
+    font-size: 0.9rem;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+
+@media(max-width:768px){
+    .card-doctor-horizontal {
+        flex-direction: column;
+        max-width: 90%;
+    }
+    .card-doctor-horizontal img {
+        width: 100%;
+        height: 200px;
+    }
+}
+</style>

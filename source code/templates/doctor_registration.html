@@ -1,0 +1,109 @@
+{% include 'head.html' %}
+
+<style>
+    body {
+        background-color: #eef2f7;
+    }
+    .card-registration {
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+    .card-registration img {
+        object-fit: cover;
+        height: 100%;
+        width: 100%;
+    }
+    .form-label {
+        font-weight: 500;
+        color: #333;
+    }
+    .btn-teal {
+        background-color: #14b8a6;
+        color: #fff;
+    }
+    .btn-teal:hover {
+        background-color: #0f766e;
+        color: #fff;
+    }
+    .text-teal {
+        color: #14b8a6 !important;
+    }
+</style>
+
+<div class="container py-5">
+    <div class="card card-registration shadow-lg card-registration" style="max-width: 900px; margin:auto;">
+        <div class="row g-0">
+
+            <!-- Left Side: Form -->
+            <div class="col-md-6 p-5">
+                <h3 class="mb-4 text-teal text-center">Join Our Team of Experts</h3>
+                <p class="text-center text-muted mb-4">Register as a doctor and manage your appointments seamlessly.</p>
+                <form action="/doctor_registration_action" method="post" enctype="multipart/form-data">
+
+                    <div class="mb-3">
+                        <label for="name" class="form-label">Full Name</label>
+                        <input type="text" class="form-control" id="name" name="name" placeholder="Enter Full Name" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Email</label>
+                        <input type="email" class="form-control" id="email" name="email" placeholder="Enter Email" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="phone" class="form-label">Phone</label>
+                        <input type="number" class="form-control" id="phone" name="phone" placeholder="Enter Phone" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="password" class="form-label">Password</label>
+                        <input type="password" class="form-control" id="password" name="password" placeholder="Enter Password" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="picture" class="form-label">Profile Picture</label>
+                        <input type="file" class="form-control" id="picture" name="picture" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="qualification" class="form-label">Qualification</label>
+                        <input type="text" class="form-control" id="qualification" name="qualification" placeholder="Qualification" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="experience" class="form-label">Experience</label>
+                        <input type="text" class="form-control" id="experience" name="experience" placeholder="Experience" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Specialization</label>
+                        <select name="specialization_id" class="form-select" required>
+                          <option value="">Choose Specialization</option>
+                          {% for specialization in specializations %}
+                            <option value="{{ specialization[0] }}">{{ specialization[1] }}</option>
+                          {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="about" class="form-label">About</label>
+                        <textarea class="form-control" id="about" name="about" placeholder="Tell us about yourself" rows="3" required></textarea>
+                    </div>
+                     <div class="mb-4">
+                        <label for="address" class="form-label">Address</label>
+                        <textarea class="form-control" id="address" name="address" placeholder="Enter Your Address" rows="3" required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-teal w-100">Register Now</button>
+                </form>
+            </div>
+
+            <!-- Right Side: Image -->
+            <div class="col-md-6 d-none d-md-block">
+                <img src="../static/images/doctor.png"
+                     alt="Doctor Image">
+            </div>
+        </div>
+    </div>
+</div>

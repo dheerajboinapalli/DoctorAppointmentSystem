@@ -1,0 +1,56 @@
+{% include 'user_head.html' %}
+<div class="container mt-5">
+  <h3 class="text-center text-teal mb-3">Available Slots ({{ weekday }})</h3>
+  <div class="row">
+    {% for s in slots %}
+      <div class="col-md-4 mb-3">
+        <div class="card p-3 shadow-sm">
+          <p>{{ s[1] }}: {{ s[2] }} - {{ s[3] }}</p>
+          <form action="/book_appointment" method="post">
+            <input type="hidden" name="slot_id" value="{{ s[0] }}">
+            <div class="mb-2">
+              <label>Purpose</label>
+              <input type="text" name="purpose" class="form-control" placeholder="Reason for appointment" required>
+            </div>
+            <div class="mb-2">
+              <label>Appointment Date</label>
+              <input type="date" name="appointment_date" class="form-control" id="appointment_date_{{ s[0] }}" required>
+            </div>
+            <button type="submit" class="btn btn-teal w-100">Book Slot</button>
+          </form>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+
+<script>
+  // Restrict calendar to specific weekday
+  const weekday = "{{ weekday }}"; // From Flask
+  const weekdayMap = {
+    "Sunday": 0,
+    "Monday": 1,
+    "Tuesday": 2,
+    "Wednesday": 3,
+    "Thursday": 4,
+    "Friday": 5,
+    "Saturday": 6
+  };
+  const targetDay = weekdayMap[weekday];
+
+  document.querySelectorAll('input[type="date"]').forEach(dateInput => {
+    dateInput.addEventListener('input', function() {
+      const selectedDate = new Date(this.value);
+      if (selectedDate.getDay() !== targetDay) {
+        alert("Please select a " + weekday + " only.");
+        this.value = ""; // clear invalid date
+      }
+    });
+
+    // Optional: disable non-weekday dates dynamically
+    const today = new Date();
+    const minDate = today.toISOString().split("T")[0];
+    dateInput.min = minDate;
+  });
+</script>
+<style> body { background: linear-gradient(135deg, #f0f4f8, #e0f7fa); font-family: 'Poppins', sans-serif; } .text-teal { color: #14b8a6 !important; } .row { display: flex; flex-wrap: wrap; justify-content: center; gap: 2rem; } .card { background: linear-gradient(145deg, #ffffff, #d1f0f0); border-radius: 20px; box-shadow: 8px 8px 20px rgba(0,0,0,0.1), -8px -8px 20px rgba(255,255,255,0.7); transform: rotate(-1deg); width: 250px; padding: 25px 20px; text-align: center; transition: transform 0.3s, box-shadow 0.3s, background 0.3s; position: relative; } .card::before { content: ''; position: absolute; top: -10px; right: -10px; width: 60px; height: 60px; background: rgba(20,184,166,0.2); border-radius: 50%; z-index: 0; } .card:hover { transform: rotate(0deg) scale(1.05); box-shadow: 0 15px 30px rgba(0,0,0,0.2); background: linear-gradient(145deg, #14b8a6, #81e6d9); color: #fff; } .card p { font-size: 16px; font-weight: 600; margin-bottom: 15px; color: #333; position: relative; z-index: 1; } .card form { position: relative; z-index: 1; } .card input[type="text"], .card input[type="date"] { border-radius: 10px; padding: 6px 10px; margin-bottom: 10px; border: 1px solid #ccc; width: 100%; box-sizing: border-box; } .card button.btn-teal { background-color: #14b8a6; color: #fff; border-radius: 10px; font-weight: 500; padding: 8px 12px; font-size: 14px; width: 100%; transition: background 0.3s; } .card button.btn-teal:hover { background-color: #0f766e; } @media(max-width: 768px){ .card { width: 90%; transform: rotate(0deg); padding: 20px; } .card p { font-size: 14px; } } </style>

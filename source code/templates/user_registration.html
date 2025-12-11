@@ -1,0 +1,129 @@
+{% include 'head.html' %}
+
+<style>
+    body {
+        background-color: #eef2f7;
+    }
+    .card-registration {
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+    .card-registration img {
+        object-fit: cover;
+        height: 100%;
+        width: 100%;
+    }
+    .form-label {
+        font-weight: 500;
+        color: #333;
+    }
+    .btn-teal {
+        background-color: #14b8a6;
+        color: #fff;
+    }
+    .btn-teal:hover {
+        background-color: #0f766e;
+        color: #fff;
+    }
+    .text-teal {
+        color: #14b8a6 !important;
+    }
+</style>
+
+<script>
+function validate(){
+    let name = document.getElementById("name").value;
+    if(name==""){ alert("Enter Name"); return false; }
+
+    let email = document.getElementById("email").value;
+    if(email==""){ alert("Enter Email"); return false; }
+
+    let password = document.getElementById("password").value;
+    if(password==""){ alert("Enter Password"); return false; }
+
+    let phone = document.getElementById("phone").value;
+    if(phone==""){ alert("Enter Phone Number"); return false; }
+
+    let bloodGroup = document.getElementById("bloodGroup").value;
+    if(bloodGroup==""){ alert("Choose Blood Group"); return false; }
+
+    let age = document.getElementById("age").value;
+    if(age==""){ alert("Enter Age"); return false; }
+
+    let address = document.getElementById("address").value;
+    if(address==""){ alert("Enter Address"); return false; }
+
+    return true;
+}
+</script>
+
+<div class="container py-5">
+    <div class="card card-registration shadow-lg" style="max-width: 900px; margin:auto;">
+        <div class="row g-0">
+
+            <!-- Left Side: Form -->
+            <div class="col-md-6 p-5">
+                <h3 class="mb-3 text-teal text-center">Register as a User</h3>
+                <p class="text-center text-muted mb-4">Join our platform to book appointments and manage your health easily.</p>
+
+                <form action="/user_registration_action" method="post" onsubmit="return validate()">
+
+                    <div class="mb-3">
+                        <label for="name" class="form-label">Full Name</label>
+                        <input type="text" class="form-control" id="name" name="name" placeholder="Enter Full Name">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Email</label>
+                        <input type="email" class="form-control" id="email" name="email" placeholder="Enter Email">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="password" class="form-label">Password</label>
+                        <input type="password" class="form-control" id="password" name="password" placeholder="Enter Password">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="phone" class="form-label">Phone</label>
+                        <input type="number" class="form-control" id="phone" name="phone" placeholder="Enter Phone">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="age" class="form-label">Age</label>
+                        <input type="number" class="form-control" id="age" name="age" placeholder="Enter Age" min="1" max="100">
+                    </div>
+            </div>
+            <!-- Right Side: Other Info + Image -->
+            <div class="col-md-6 p-5 d-flex flex-column justify-content-center">
+                <div class="mb-3">
+                    <label class="form-label">Gender</label><br>
+                    <input type="radio" id="male" name="gender" value="male"> <label for="male">Male</label>
+                    <input type="radio" id="female" name="gender" value="female" class="ms-3"> <label for="female">Female</label>
+                </div>
+                <div class="mb-3">
+                    <label for="bloodGroup" class="form-label">Blood Group</label>
+                    <select id="bloodGroup" name="bloodGroup" class="form-select">
+                        <option value="">-- Select Blood Group --</option>
+                        <option value="A+">A+</option>
+                        <option value="A-">A-</option>
+                        <option value="B+">B+</option>
+                        <option value="B-">B-</option>
+                        <option value="O+">O+</option>
+                        <option value="O-">O-</option>
+                        <option value="AB+">AB+</option>
+                        <option value="AB-">AB-</option>
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label for="address" class="form-label">Address</label>
+                    <textarea id="address" name="address" class="form-control" placeholder="Enter Address"></textarea>
+                </div>
+                <input type="submit" value="Register Now" class="btn btn-teal w-100 mt-3">
+                </form>
+                <img src="../static/images/doctor.png"
+                     alt="Health Image" class="mt-4 rounded" style="width:100%; height:200px; object-fit:cover;">
+            </div>
+        </div>
+    </div>
+</div>

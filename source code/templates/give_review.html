@@ -1,0 +1,83 @@
+{% include 'user_head.html' %}
+
+<div class="container mt-5">
+    <div class="card p-4 shadow-sm" style="max-width: 600px; margin:auto;">
+        <h4 class="text-center text-teal mb-3">Rate Your Appointment</h4>
+
+        <form action="/submit_feedback" method="POST">
+            <input type="hidden" name="appointment_id" value="{{ appointment_id }}">
+
+            <div class="mb-3">
+                <label class="form-label">Rating</label>
+                <div class="star-rating">
+                    <input type="radio" id="star5" name="rating" value="5"><label for="star5">&#9733;</label>
+                    <input type="radio" id="star4" name="rating" value="4"><label for="star4">&#9733;</label>
+                    <input type="radio" id="star3" name="rating" value="3"><label for="star3">&#9733;</label>
+                    <input type="radio" id="star2" name="rating" value="2"><label for="star2">&#9733;</label>
+                    <input type="radio" id="star1" name="rating" value="1" checked><label for="star1">&#9733;</label>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Comment</label>
+                <textarea name="comment" class="form-control" placeholder="Write your feedback..." rows="4" required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-teal w-100">Submit Feedback</button>
+        </form>
+    </div>
+</div>
+
+<style>
+body {
+    background-color: #f3f6f9;
+    font-family: 'Poppins', sans-serif;
+}
+
+.card {
+    border-radius: 12px;
+}
+
+.text-teal {
+    color: #14b8a6;
+}
+
+/* Star Rating */
+.star-rating {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    gap: 5px;
+}
+.star-rating input {
+    display: none;
+}
+.star-rating label {
+    font-size: 1.8rem;
+    color: #ddd;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+.star-rating input:checked ~ label,
+.star-rating label:hover,
+.star-rating label:hover ~ label {
+    color: #ffc107; /* gold color */
+}
+
+/* Feedback Button */
+.btn-teal {
+    background: linear-gradient(135deg, #14b8a6, #0f766e);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 10px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+.btn-teal:hover {
+    background: linear-gradient(135deg, #0f766e, #0b5c53);
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+</style>

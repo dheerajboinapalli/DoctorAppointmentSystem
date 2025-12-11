@@ -1,0 +1,36 @@
+
+{% include 'admin_head.html' %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Add Specialization</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+<div class="container mt-5">
+  <h2 class="mb-4">Add Specialization</h2>
+
+  <form method="post" action="/add_specialization_action">
+    <div class="mb-3">
+      <label class="form-label">Specialization Name</label>
+      <input type="text" name="specialization" class="form-control" required>
+    </div>
+    <button type="submit" class="btn btn-teal">Add Specialization</button>
+  </form>
+
+  <h4 class="mt-5">Existing Specializations</h4>
+  <ul class="list-group">
+    {% for spec in specializations %}
+      <li class="list-group-item">{{ spec[1] }}</li>
+    {% endfor %}
+  </ul>
+</div>
+
+<style>
+  .btn-teal { background-color: #14b8a6; color: #fff; }
+  .btn-teal:hover { background-color: #0f766e; color: #fff; }
+</style>
+</body>
+</html>

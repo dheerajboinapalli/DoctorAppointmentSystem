@@ -1,0 +1,199 @@
+{% if session['role']== "admin" %}
+    {% include 'admin_head.html' %}
+{% elif session['role']== "doctor" %}
+    {% include 'doctor_head.html' %}
+{% elif session['role'] == "user" %}
+    {% include 'user_head.html' %}
+{% endif %}
+
+<style>
+body {
+    background-color: #f3f6f9;
+    font-family: 'Poppins', sans-serif;
+}
+.container-appointments {
+    max-width: 1000px;
+    margin: auto;
+}
+h3.text-teal {
+    color: #14b8a6;
+    font-weight: 600;
+    margin-bottom: 30px;
+}
+.card-appointment-sheet {
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    margin-bottom: 20px;
+    padding: 20px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.card-appointment-sheet:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.12);
+}
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #e5e7eb;
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+}
+.card-header h5 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #111827;
+}
+.status-badge {
+    padding: 4px 10px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    color: #fff;
+}
+.appointment-details {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+.appointment-details div {
+    width: 48%;
+    margin-bottom: 10px;
+}
+.appointment-details div p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: #374151;
+}
+.appointment-slot {
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: #111827;
+}
+
+/* Button layout styling */
+.action-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.action-buttons form {
+    margin: 0;
+}
+
+.action-buttons button {
+    border-radius: 8px;
+    font-size: 0.85rem;
+    padding: 6px 12px;
+}
+
+@media (max-width: 768px) {
+    .appointment-details div {
+        width: 100%;
+    }
+    .action-buttons {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
+</style>
+
+<div class="container container-appointments mt-5">
+  <h3 class="text-center text-teal">
+    {% if role == 'doctor' %} Your Appointments {% else %} My Appointments {% endif %}
+  </h3>
+
+  {% if appointments %}
+    {% for a in appointments %}
+      <div class="card card-appointment-sheet">
+        <div class="card-header">
+          {% if role == 'doctor' %}
+            <h5>User: {{ a[4] }} ({{ a[8] }})</h5>
+          {% else %}
+            <h5>Doctor: {{ a[4] }} ({{ a[8] }} exp)</h5>
+          {% endif %}
+
+          <div class="d-flex align-items-center gap-2">
+            <span class="status-badge"
+              style="background-color: {% if a[3] == 'Cancelled' %}#ef4444{% else %}#14b8a6{% endif %};">
+              {{ a[3] }}
+            </span>
+          </div>
+        </div>
+
+        <div class="appointment-details">
+          {% if role == 'doctor' %}
+            <div>
+              <p><b>Email:</b> {{ a[5] }}</p>
+              <p><b>Phone:</b> {{ a[6] }}</p>
+              <p><b>Age:</b> {{ a[7] }}, <b>Gender:</b> {{ a[8] }}</p>
+            </div>
+          {% else %}
+            <div>
+              <p><b>Email:</b> {{ a[5] }}</p>
+              <p><b>Phone:</b> {{ a[6] }}</p>
+              <p><b>Qualification:</b> {{ a[7] }}</p>
+            </div>
+          {% endif %}
+          <div>
+            <p><b>Date:</b> {{ a[2] }}</p>
+            <p class="appointment-slot"><b>Slot:</b> {{ a[10] }} - {{ a[11] }} ({{ a[12] }})</p>
+            <p><b>Purpose:</b> {{ a[1] }}</p>
+          </div>
+        </div>
+
+        <div class="action-buttons">
+          {% if a[3] == 'Booked' %}
+            <form action="/cancel_appointment">
+              <input type="hidden" name="appointment_id" value="{{ a[0] }}">
+              <button type="submit" class="btn btn-sm btn-danger">Cancel</button>
+            </form>
+          {% endif %}
+
+          {% if session['role']=='doctor' and a[3] == 'Booked' %}
+            <form action="/write_prescription">
+              <input type="hidden" name="appointment_id" value="{{ a[0] }}">
+              <button type="submit" class="btn btn-sm btn-success">Write Prescription</button>
+            </form>
+          {% endif %}
+
+          {% if a[3] == 'Prescribed' %}
+            <form action="/view_prescription">
+              <input type="hidden" name="appointment_id" value="{{ a[0] }}">
+              <button type="submit" class="btn btn-sm btn-primary">View Prescription</button>
+            </form>
+          {% endif %}
+
+          {% if session['role']=='user' and a[3] == 'Prescribed' %}
+            {% set isReview = get_is_review(a[0]) %}
+            {% if isReview == 0 %}
+              <form action="/give_review">
+                <input type="hidden" name="appointment_id" value="{{ a[0] }}">
+                <button type="submit" class="btn btn-sm btn-warning text-white">Give Review</button>
+              </form>
+            {% endif %}
+          {% endif %}
+
+          {% if session['role']!='admin' and a[3] in ['Booked','Prescribed'] %}
+            <form action="/upload_reports">
+              <input type="hidden" name="appointment_id" value="{{ a[0] }}">
+              <button type="submit" class="btn btn-sm btn-info text-white">Upload Reports</button>
+            </form>
+          {% endif %}
+
+          {% if a[3] in ['Booked','Prescribed'] %}
+            <form action="/view_reports">
+              <input type="hidden" name="appointment_id" value="{{ a[0] }}">
+              <button type="submit" class="btn btn-sm btn-secondary">View Reports</button>
+            </form>
+          {% endif %}
+        </div>
+      </div>
+    {% endfor %}
+  {% else %}
+    <p class="text-center text-muted">No appointments found.</p>
+  {% endif %}
+</div>

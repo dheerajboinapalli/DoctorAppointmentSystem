@@ -1,0 +1,95 @@
+drop database Lisa_Chatbot;
+
+
+create database Lisa_Chatbot;
+use Lisa_Chatbot;
+
+create table specialization(
+specialization_id int auto_increment primary key,
+specialization varchar(255) not null
+);
+
+create table doctors(
+doctor_id int auto_increment primary key,
+name varchar(255) not null,
+email varchar(255) not null,
+phone varchar(255) not null,
+picture varchar(255) not null,
+password varchar(255) not null,
+qualification varchar(255) not null,
+address varchar(255) not null,
+experience varchar(255) not null,
+about varchar(255) not null,
+specialization_id int,
+foreign key (specialization_id) references specialization(specialization_id)
+);
+
+create table users(
+user_id int auto_increment primary key,
+name varchar(255) not null,
+email varchar(255) not null unique,
+phone varchar(255) not null unique,
+bloodGroup varchar(255) not null,
+password varchar(255) not null,
+gender varchar(255) not null,
+age varchar(255) not null,
+address varchar(255) not null
+);
+
+
+create table doctor_timings(
+doctor_timing_id int auto_increment primary key,
+day varchar(255) not null,
+fromTime varchar(255) not null,
+toTime varchar(255) not null,
+doctor_id int,
+foreign key (doctor_id) references doctors(doctor_id)
+);
+
+create table slots(
+slot_id int auto_increment primary key,
+fromTime varchar(255) not null,
+toTime varchar(255) not null,
+slot_number varchar(255) not null,
+day varchar(255) not null,
+doctor_timing_id int,
+foreign key (doctor_timing_id) references doctor_timings(doctor_timing_id)
+);
+
+create table appointments(
+appointment_id int auto_increment primary key,
+purpose varchar(255),
+appointment_date varchar(255),
+status varchar(255),
+slot_id int,
+user_id int,
+foreign key (slot_id) references slots(slot_id),
+foreign key (user_id) references users(user_id)
+);
+
+create table reviews(
+review_id int auto_increment primary key,
+rating varchar(255) not null,
+comment varchar(255),
+appointment_id int,
+date datetime not null default current_timestamp,
+foreign key (appointment_id) references appointments(appointment_id)
+);
+
+create table prescription(
+prescription_id int auto_increment primary key,
+prescription varchar(255),
+appointment_id int,
+date datetime not null default current_timestamp,
+foreign key (appointment_id) references appointments(appointment_id)
+);
+
+
+create table reports(
+report_id int auto_increment primary key,
+report_file varchar(255),
+description varchar(255),
+appointment_id int,
+date datetime not null default current_timestamp,
+foreign key (appointment_id) references appointments(appointment_id)
+);

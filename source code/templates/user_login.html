@@ -1,0 +1,74 @@
+{% include 'head.html' %}
+
+<body>
+  <!-- Background -->
+  <div class="bg-light position-relative vh-100"
+       style="background-image: url('https://t4.ftcdn.net/jpg/16/93/84/87/360_F_1693848770_pW4WV1vLcZDOl4jnTeQDWY4f6iw02VVc.jpg');
+              background-size: cover;
+              background-position: center;">
+
+    <!-- Overlay -->
+    <div class="position-absolute top-0 start-0 w-100 h-100 bg-white opacity-75"></div>
+
+    <!-- Login Card -->
+    <div class="d-flex justify-content-center align-items-center vh-100 position-relative">
+      <div class="card p-4 p-md-5 shadow-lg" style="width: 100%; max-width: 400px;">
+        <h2 class="text-center mb-4 text-teal">User Login</h2>
+        <form action="user_login_action" method="post">
+
+          <!-- Username -->
+          <div class="mb-3">
+            <label for="email" class="form-label">Email</label>
+            <div class="input-group">
+              <span class="input-group-text">
+                <i class="bi bi-person"></i>
+              </span>
+              <input type="text" class="form-control" id="email" name="email"
+                     placeholder="Enter email"  required>
+            </div>
+          </div>
+
+          <!-- Password -->
+          <div class="mb-3">
+            <label for="password" class="form-label">Password</label>
+            <div class="input-group">
+              <span class="input-group-text">
+                <i class="bi bi-lock"></i>
+              </span>
+              <input type="password" class="form-control" id="password" name="password"
+                     placeholder="Enter Password" minlength="3" maxlength="20" required>
+            </div>
+          </div>
+
+          <!-- Submit -->
+          <div class="d-grid mb-2">
+            <button type="submit" class="btn btn-teal text-white">Login</button>
+          </div>
+
+          <!-- Register Link -->
+          <p class="text-center mb-0">
+            New User?
+            <a href="user_registration" class="text-teal text-decoration-none">Register Here</a>
+          </p>
+
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5 CSS & Icons (in case not in head.html) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+
+  <style>
+    .btn-teal {
+      background-color: #14b8a6;
+    }
+    .btn-teal:hover {
+      background-color: #0f766e;
+    }
+    .text-teal {
+      color: #14b8a6 !important;
+    }
+  </style>
+</body>

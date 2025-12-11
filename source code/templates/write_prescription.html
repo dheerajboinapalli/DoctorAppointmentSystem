@@ -1,0 +1,51 @@
+{% include 'doctor_head.html' %}
+
+<style>
+    body {
+        background-color: #f3f6f9;
+        font-family: 'Poppins', sans-serif;
+    }
+    .prescription-card {
+        max-width: 600px;
+        margin: 80px auto;
+        padding: 30px;
+        border-radius: 15px;
+        background-color: #ffffff;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        text-align: center;
+    }
+    .prescription-card h3 {
+        color: #14b8a6;
+        margin-bottom: 25px;
+        font-weight: 600;
+    }
+    .form-control {
+        border-radius: 8px;
+        padding: 12px;
+    }
+    .btn-teal {
+        background-color: #14b8a6;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        padding: 10px 20px;
+    }
+    .btn-teal:hover {
+        background-color: #0f766e;
+    }
+</style>
+
+<div class="prescription-card">
+    <h3>Prescription Form</h3>
+    <form action="/submit_prescription" method="post">
+
+        <div class="mb-3 text-start">
+            <input type="hidden" name="appointment_id" id="appointment_id" class="form-control"  value="{{appointment_id}}">
+        </div>
+        <div class="mb-3 text-start">
+            <label for="prescription" class="form-label">Prescription</label>
+            <textarea name="prescription" id="prescription" rows="6" class="form-control" placeholder="Enter prescription details" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-teal w-100">Submit Prescription</button>
+    </form>
+</div>

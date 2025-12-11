@@ -1,0 +1,11 @@
+{% if session['role']== "admin" %}
+    {% include 'admin_head.html' %}
+{% elif session['role']== "doctor" %}
+    {% include 'doctor_head.html' %}
+{% elif session['role'] == "user" %}
+    {% include 'user_head.html' %}
+{% endif %}
+<div class="location-bg-color">
+    <div >.</div>
+    <div class="mt-100 sub-title text-center  h2">{{message}}</div>
+</div>

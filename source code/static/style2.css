@@ -1,0 +1,107 @@
+/* ===== General Body ===== */
+
+/* ===== Chat Container (WhatsApp-style) ===== */
+.chat-container {
+    width: 100%;
+    max-width: 100%;
+    height: 90vh;
+    background: #fff;
+    margin: 0;
+    border-radius: 0;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+
+/* ===== Chat Header ===== */
+.chat-container h2 {
+    background: #14b8a6;
+    color: white;
+    margin: 0;
+    padding: 18px 25px;
+    text-align: left;
+    font-size: 22px;
+    font-weight: 600;
+}
+
+/* ===== Chat Box ===== */
+#chat-box {
+    flex: 1;
+    padding: 20px;
+    background: #f5f5f5;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    scroll-behavior: smooth;
+}
+
+/* ===== Individual Messages ===== */
+.message {
+    padding: 12px 16px;
+    border-radius: 20px;
+    max-width: 60%;
+    word-wrap: break-word;
+    line-height: 1.5;
+}
+
+.user {
+    background: #dcf8c6;
+    align-self: flex-end;
+}
+
+.bot {
+    background: #ffffff;
+    border: 1px solid #ddd;
+    align-self: flex-start;
+}
+
+/* ===== Input Area ===== */
+.input-area {
+    display: flex;
+    padding: 15px 20px;
+    background: #f0f0f0;
+    border-top: 1px solid #ddd;
+    flex-shrink: 0;
+}
+
+.input-area input {
+    flex: 1;
+    padding: 12px 18px;
+    border-radius: 25px;
+    border: 1px solid #ccc;
+    outline: none;
+    font-size: 16px;
+}
+
+.input-area button {
+    background: #14b8a6;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    margin-left: 12px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background 0.2s ease-in-out;
+}
+
+.input-area button:hover {
+    background: #0d8a7c;
+}
+
+/* ===== Scrollbar Styling ===== */
+#chat-box::-webkit-scrollbar {
+    width: 8px;
+}
+
+#chat-box::-webkit-scrollbar-thumb {
+    background-color: rgba(0,0,0,0.2);
+    border-radius: 4px;
+}
+
+#chat-box::-webkit-scrollbar-track {
+    background: transparent;
+}

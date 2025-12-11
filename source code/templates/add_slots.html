@@ -1,0 +1,89 @@
+{% include 'doctor_head.html' %}
+
+<style>
+    body {
+        background: linear-gradient(135deg, #e0f7fa, #ffffff);
+        font-family: 'Poppins', sans-serif;
+    }
+    .card {
+        border-radius: 15px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        max-width: 700px;
+        margin: auto;
+    }
+    .btn-teal {
+        background-color: #14b8a6;
+        color: white;
+        border: none;
+        border-radius: 8px;
+    }
+    .btn-teal:hover {
+        background-color: #0f766e;
+    }
+    .text-teal {
+        color: #14b8a6;
+    }
+</style>
+
+<div class="container mt-5">
+    <div class="card p-4">
+        <h4 class="text-center text-teal mb-3">Add Appointment Slots</h4>
+        <p class="text-center text-muted mb-4">Choose a day from your available timings and set slot durations.</p>
+
+        <form action="/add_slots_action" method="post">
+            <div class="mb-3">
+                <label class="form-label">Select Day & Timing</label>
+                <select name="doctor_timing_id" id="doctor_timing_id" class="form-select" required>
+                    <option value="">-- Choose Day --</option>
+                    {% for timing in doctor_timings %}
+                        <option value="{{ timing[0] }}">{{ timing[1] }} ({{ timing[2] }} - {{ timing[3] }})</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label class="form-label">Slot Number</label>
+                    <input type="text" name="slot_number" class="form-control" placeholder="e.g. Slot 1" required>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label class="form-label">From Time</label>
+                    <input type="time" name="fromTime" class="form-control" required>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label class="form-label">To Time</label>
+                    <input type="time" name="toTime" class="form-control" required>
+                </div>
+            </div>
+
+            <div class="text-center">
+                <button type="submit" class="btn btn-teal w-100">Add Slot</button>
+            </div>
+        </form>
+
+        {% if slots %}
+        <hr>
+        <h6 class="text-center text-muted mt-3">Your Added Slots</h6>
+        <table class="table table-bordered mt-2">
+            <thead class="table-light">
+                <tr>
+                    <th>Day</th>
+                    <th>From</th>
+                    <th>To</th>
+                    <th>Slot Number</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for s in slots %}
+                <tr>
+                    <td>{{ s[4] }}</td>
+                    <td>{{ s[1] | datetimeformat }}</td>
+                    <td>{{ s[2] | datetimeformat }}</td>
+                    <td>{{ s[3] }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% endif %}
+    </div>
+</div>

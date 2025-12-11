@@ -1,0 +1,80 @@
+{% if session['role']== "admin" %}
+    {% include 'admin_head.html' %}
+{% elif session['role']== "doctor" %}
+    {% include 'doctor_head.html' %}
+{% elif session['role'] == "user" %}
+    {% include 'user_head.html' %}
+{% endif %}
+
+<style>
+.container-prescription {
+    max-width: 800px;
+    margin: 50px auto;
+    font-family: 'Poppins', sans-serif;
+}
+.card-prescription {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    padding: 30px;
+}
+.card-prescription h4 {
+    color: #14b8a6;
+    text-align: center;
+    margin-bottom: 20px;
+}
+.card-prescription table {
+    width: 100%;
+    border-collapse: collapse;
+}
+.card-prescription table th,
+.card-prescription table td {
+    padding: 10px 15px;
+    border-bottom: 1px solid #e5e7eb;
+    text-align: left;
+}
+.card-prescription table th {
+    background-color: #14b8a6;
+    color: #fff;
+}
+</style>
+
+<div class="container-prescription">
+    <div class="card-prescription">
+        <h4>Prescription Details</h4>
+
+        <table>
+        <tr>
+                <th>Prescription</th>
+                <td>{{ prescription[1] }}</td>
+            </tr>
+            <tr>
+                <th>Prescription Date</th>
+                <td>{{ prescription[2] }}</td>
+            </tr>
+
+            <tr>
+                <th>Patient Name</th>
+                <td>{{ prescription[9] }}</td>
+            </tr>
+            <tr>
+                <th>Patient Email</th>
+                <td>{{ prescription[10] }}</td>
+            </tr>
+            <tr>
+                <th>Patient Phone</th>
+                <td>{{ prescription[11] }}</td>
+            </tr>
+            <tr>
+                <th>Patient Age/Gender</th>
+                <td>{{ prescription[12] }} / {{ prescription[13] }}</td>
+            </tr>
+            <tr>
+                <th>Doctor Name</th>
+                <td>{{ prescription[14] }}</td>
+            </tr>
+
+
+        </table>
+    </div>
+</div>

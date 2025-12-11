@@ -1,0 +1,53 @@
+{% include 'user_head.html' %}
+
+<div class="container mt-5">
+    <div class="card p-4 shadow-sm" style="max-width: 600px; margin:auto;">
+        <h4 class="text-center text-teal mb-3">Upload Your Medical Report</h4>
+
+        <form action="/upload_report_action" method="POST" enctype="multipart/form-data">
+            <input type="hidden" name="appointment_id" value="{{ appointment_id }}">
+
+            <div class="mb-3">
+                <label class="form-label">Select Report File</label>
+                <input type="file" name="report_file" class="form-control" accept=".pdf,.jpg,.png" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Description</label>
+                <textarea name="description" class="form-control" placeholder="Brief description about this report..." rows="3"></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-teal w-100">Upload Report</button>
+        </form>
+    </div>
+</div>
+
+<style>
+body {
+    background-color: #f3f6f9;
+    font-family: 'Poppins', sans-serif;
+}
+
+.card {
+    border-radius: 12px;
+}
+
+.text-teal {
+    color: #14b8a6;
+}
+
+.btn-teal {
+    background: linear-gradient(135deg, #14b8a6, #0f766e);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 10px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+.btn-teal:hover {
+    background: linear-gradient(135deg, #0f766e, #0b5c53);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+</style>
